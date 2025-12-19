@@ -1,0 +1,8 @@
+# Python cache
+__pycache__/
+
+# Build artifacts
+*.egg-info/
+
+# Output directory
+ciphertools_output/
