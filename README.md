@@ -32,6 +32,30 @@ Show available morse tools:
 ciphertools morse -h
 ```
 
+#### Tool: `encode`
+
+Encode text to morse code.
+
+```bash
+ciphertools morse encode "Hello world."
+# Output: .... . .-.. .-.. --- / .-- --- .-. .-.. -.. .-.-.-
+
+# Use single quotes to avoid shell expansion of special characters
+ciphertools morse encode 'Price: $100!'
+```
+
+#### Tool: `decode`
+
+Decode morse code to text (expects spaces between letters, `/` for word boundaries).
+
+```bash
+ciphertools morse decode ".... . .-.. .-.. --- / .-- --- .-. .-.. -.. .-.-.-"
+# Output: HELLO WORLD.
+
+ciphertools morse decode "... --- ..."
+# Output: SOS
+```
+
 #### Tool: `decode_no_spaces`
 
 This tool takes in a series of dits (`.`) and dahs (`-`) without spacing indicators, and generates and ranks possible translations

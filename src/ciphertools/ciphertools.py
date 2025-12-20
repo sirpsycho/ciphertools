@@ -12,6 +12,14 @@ CATEGORIES = {
     'morse': {
         'description': 'Morse code decoding tools',
         'tools': {
+            'encode': {
+                'function': morse.encode,
+                'description': 'Encode text to morse code'
+            },
+            'decode': {
+                'function': morse.decode,
+                'description': 'Decode morse code to text'
+            },
             'decode_no_spaces': {
                 'function': morse.decode_no_spaces,
                 'description': 'Decode morse code without spaces between letters'

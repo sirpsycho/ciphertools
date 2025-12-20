@@ -18,7 +18,7 @@ WORD_LENGTH_POWER = 2.0
 WORD_COUNT_PENALTY_POWER = 1.8
 
 # Morse code dictionary (lightweight, loaded at import)
-MORSE_CODE = {
+MORSE_TO_ASCII = {
     '.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E',
     '..-.': 'F', '--.': 'G', '....': 'H', '..': 'I', '.---': 'J',
     '-.-': 'K', '.-..': 'L', '--': 'M', '-.': 'N', '---': 'O',
@@ -32,6 +32,9 @@ MORSE_CODE = {
     '-.-.-.': ';', '-...-': '=', '.-.-.': '+', '-....-': '-', '..--.-': '_',
     '.-..-.': '"', '...-..-': '$', '.--.-.': '@'
 }
+
+# Reverse mapping for encoding (ASCII to morse)
+ASCII_TO_MORSE = {v: k for k, v in MORSE_TO_ASCII.items()}
 
 # Lazy-loaded data structures (only loaded when needed)
 _ENGLISH_WORDS: Optional[set] = None
@@ -119,8 +122,8 @@ def find_all_decodings(morse_input: str) -> List[str]:
         
         for end in range(start + 1, len(morse_input) + 1):
             morse_char = morse_input[start:end]
-            if morse_char in MORSE_CODE:
-                current.append(MORSE_CODE[morse_char])
+            if morse_char in MORSE_TO_ASCII:
+                current.append(MORSE_TO_ASCII[morse_char])
                 backtrack(end, current)
                 current.pop()
     

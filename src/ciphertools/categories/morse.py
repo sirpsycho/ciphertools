@@ -6,7 +6,7 @@ import argparse
 import sys
 import json
 
-from ciphertools.lib.morse import find_all_decodings, rank_translations
+from ciphertools.lib.morse import find_all_decodings, rank_translations, MORSE_TO_ASCII, ASCII_TO_MORSE
 from ciphertools.lib.utils import get_output_path
 
 
@@ -139,3 +139,86 @@ Morse Code Reference:
         print(f"\nSaved all {len(all_ranked)} ranked translations to: {ranked_file}")
     else:
         print("\nNo translations could be segmented into valid English words.")
+
+
+def encode(args):
+    """Encode text to morse code"""
+    parser = argparse.ArgumentParser(
+        prog='ciphertools morse encode',
+        description='Encode text to morse code',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  ciphertools morse encode "Hello world."
+  ciphertools morse encode 'SOS! $100'
+
+Note:
+  - Characters not in the morse code dictionary will be skipped.
+  - Use single quotes to avoid shell expansion of special characters like $ ! *
+    Or escape them: ciphertools morse encode "Price: \\$100"
+        """
+    )
+
+    parser.add_argument(
+        'text',
+        help='Text to encode to morse code'
+    )
+
+    parsed_args = parser.parse_args(args)
+
+    # Encode text
+    text = parsed_args.text
+    morse_result = []
+
+    for char in text.upper():
+        if char == ' ':
+            # Use / to represent word boundaries
+            morse_result.append('/')
+        elif char in ASCII_TO_MORSE:
+            morse_result.append(ASCII_TO_MORSE[char])
+
+    # Join morse characters with spaces
+    output = ' '.join(morse_result)
+    print(output)
+
+
+def decode(args):
+    """Decode morse code to text"""
+    parser = argparse.ArgumentParser(
+        prog='ciphertools morse decode',
+        description='Decode morse code to text (expects spaces between letters, / for word boundaries)',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  ciphertools morse decode ".... . .-.. .-.. --- / .-- --- .-. .-.. -.. .-.-.-"
+  ciphertools morse decode "... --- ..."
+
+Note: Use spaces to separate morse characters, and / to separate words.
+      Unknown morse patterns will be replaced with '?'.
+        """
+    )
+
+    parser.add_argument(
+        'morse',
+        help='Morse code to decode (use spaces between letters, / for word boundaries)'
+    )
+
+    parsed_args = parser.parse_args(args)
+
+    # Decode morse
+    morse_input = parsed_args.morse
+    result = []
+
+    # Split by spaces to get individual morse characters
+    morse_chars = morse_input.split(' ')
+
+    for morse_char in morse_chars:
+        if morse_char == '/':
+            result.append(' ')
+        elif morse_char in MORSE_TO_ASCII:
+            result.append(MORSE_TO_ASCII[morse_char])
+        elif morse_char:  # Skip empty strings
+            result.append('?')
+
+    output = ''.join(result)
+    print(output)
